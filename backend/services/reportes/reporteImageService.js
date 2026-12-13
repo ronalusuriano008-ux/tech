@@ -10,7 +10,7 @@ const toNumber = (value) => {
 
 const money = (value) => `S/. ${toNumber(value).toFixed(2)}`;
 
-const escapeXml = (value) => String(value ?? '')
+const escapeXml = (value) => String(value ?? '').normalize('NFC')
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -69,10 +69,10 @@ const generarReporteJPG = async (data) => {
         `;
     }).join('');
 
-    const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+    const svg = `<?xml version="1.0" encoding="UTF-8"?>
+        <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xml:lang="es">
             <style>
-                text { font-family: Arial, sans-serif; fill: #000000; }
+                text { font-family: "Liberation Sans", Arial, sans-serif; fill: #000000; }
                 .title { font-size: 44.8px; font-weight: 700; }
                 .body { font-size: ${rowFontSize}px; }
                 .description { font-size: ${rowFontSize}px; fill: #111111; }
@@ -102,7 +102,7 @@ const generarReporteJPG = async (data) => {
         </svg>
     `;
 
-    const jpg = await sharp(Buffer.from(svg))
+    const jpg = await sharp(Buffer.from(svg, 'utf8'))
         .jpeg({ quality: 95 })
         .toBuffer();
 

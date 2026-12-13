@@ -26,11 +26,17 @@ test('generarReporteJPG crea una imagen JPEG sin depender de canvas', async () =
     try {
         const image = fs.readFileSync(result.outputPath);
         const metadata = await sharp(image).metadata();
+        const titlePixels = await sharp(image)
+            .extract({ left: 100, top: 35, width: 650, height: 100 })
+            .greyscale()
+            .raw()
+            .toBuffer();
 
         assert.equal(result.fileName.endsWith('.jpg'), true);
         assert.equal(metadata.format, 'jpeg');
         assert.equal(metadata.width, 1920);
         assert.ok(metadata.height >= 1080);
+        assert.ok(titlePixels.some((pixel) => pixel < 120), 'El texto del título debe haberse renderizado');
     } finally {
         if (fs.existsSync(result.outputPath)) {
             fs.unlinkSync(result.outputPath);
