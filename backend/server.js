@@ -111,6 +111,12 @@ const tiendaJsRoot = path.join(
     'js'
 );
 
+const inventarioRoot = path.join(
+    frontendRoot,
+    'modules',
+    'inventario'
+);
+
 // ─────────────────────────────────────────────
 // Sesión persistente con cookies seguras
 // ─────────────────────────────────────────────
@@ -255,6 +261,7 @@ app.use(cors({
     allowedHeaders: [
         'Content-Type',
         'Authorization',
+        'X-Operation-Id',
         'x-user-id',
         'x-user-role'
     ]
@@ -265,6 +272,16 @@ app.options('*', cors());
 app.use(express.json({
     limit: appConfig.http.jsonBodyLimit
 }));
+
+// Consulta pública temprana: no pasa por authMiddleware ni routers protegidos.
+app.get('/api/inventario/public', async (req, res) => {
+    try {
+        const inventarioService = require('./services/inventarioService');
+        return res.json(await inventarioService.getInventarioPublico());
+    } catch (error) {
+        return res.status(500).json({ message: 'Error al obtener inventario público' });
+    }
+});
 
 // ─────────────────────────────────────────────
 // No-cache para API
@@ -535,6 +552,12 @@ app.use(
     authRoutes
 );
 
+app.get('/api/inventario/public', async (req, res) => {
+    console.log('[inventario-public] consulta sin sesión');
+    const inventarioController = require('./controllers/inventarioController');
+    return inventarioController.getInventarioPublico(req, res);
+});
+
 app.use(
     '/api',
     apiRoutes
@@ -556,11 +579,6 @@ app.use(
 );
 
 app.use(
-    '/api/inventario',
-    inventarioRoutes
-);
-
-app.use(
     '/api/reportes',
     reporteRoutes
 );
@@ -575,6 +593,8 @@ app.use(
     requireAdmin,
     tiendaRoutes
 );
+
+app.use('/api/inventario', inventarioRoutes);
 
 // ─────────────────────────────────────────────
 // Datos diarios protegidos
@@ -962,6 +982,20 @@ app.get(
 );
 
 // ─────────────────────────────────────────────
+// INVENTARIO PÚBLICO
+app.get(
+    '/inventario',
+    (req, res) => {
+        res.sendFile(
+            path.join(
+                inventarioRoot,
+                'index.html'
+            )
+        );
+    }
+);
+
+// ─────────────────────────────────────────────
 // REDIRECCIONES DE COMPATIBILIDAD
 // Estas permiten que URLs antiguas sigan funcionando.
 // ─────────────────────────────────────────────
@@ -1090,6 +1124,14 @@ app.use(
     '/tienda',
     express.static(
         tiendaPagesRoot
+    )
+);
+
+app.use(
+    '/inventario',
+    express.static(
+        inventarioRoot,
+        staticCache
     )
 );
 

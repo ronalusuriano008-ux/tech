@@ -2,15 +2,27 @@
   let hideTimer;
   function render(state = navigator.onLine ? 'synced' : 'offline', count = 0) {
     let el = document.getElementById('offlineStatus');
-    if (!el) { el = document.createElement('button'); el.id = 'offlineStatus'; el.className = 'offline-status'; el.type = 'button'; el.title = 'Estado de sincronización'; document.body.appendChild(el); }
-    const labels = { offline: 'Sin conexión', syncing: 'Sincronizando…', pending: `${count || ''} operación${count === 1 ? '' : 'es'} pendiente${count === 1 ? '' : 's'}`, synced: 'Todo sincronizado' };
-    el.dataset.state = state; el.textContent = labels[state] || 'Online';
-    el.onclick = () => window.DataService?.sync();
-    window.clearTimeout(hideTimer);
-    el.hidden = false;
-    if (state === 'synced') {
-      hideTimer = window.setTimeout(() => { el.hidden = true; }, 3500);
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'offlineStatus';
+      el.className = 'offline-status';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      el.setAttribute('aria-label', 'Estado de sincronización');
+      document.body.appendChild(el);
     }
+    const labels = { offline: 'Sin conexión', syncing: 'Sincronizando…', pending: `${count || ''} operación${count === 1 ? '' : 'es'} pendiente${count === 1 ? '' : 's'}`, synced: 'Todo sincronizado' };
+    el.dataset.state = state;
+    el.textContent = labels[state] || 'Estado disponible';
+    el.removeAttribute('onclick');
+    window.clearTimeout(hideTimer);
+
+    if (state === 'synced') {
+      el.hidden = true;
+      return;
+    }
+
+    el.hidden = false;
   }
   async function refresh() { const items = await window.OfflineStore?.getOperations() || []; render(navigator.onLine ? (items.length ? 'pending' : 'synced') : 'offline', items.length); }
   document.addEventListener('DOMContentLoaded', refresh);

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario | Taller Tech</title>
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/shared/manifest.json">
+  <link rel="stylesheet" href="/shared/css/app-theme.css">
+  <link rel="stylesheet" href="/shared/css/messages.css">
+  <link rel="stylesheet" href="/modules/inventario/style.css">
+  <link rel="stylesheet" href="/shared/css/inventory-compact.css">
+</head>
+<body>
+  <main class="inventory-page">
+    <section class="inventory-toolbar">
+      <span class="eyebrow">Catálogo disponible</span>
+      <button id="openCreateBtn" class="primary-btn" type="button" hidden>+ Nuevo producto</button>
+    </section>
+    <section class="filters" aria-label="Filtros de inventario">
+      <label>
+        <span>Buscar</span>
+        <input id="searchInput" type="search" placeholder="Buscar nombre, marca, categoría o detalle" autocomplete="off">
+      </label>
+      <label>
+        <span>Categoría</span>
+        <select id="categoryFilter"><option value="">Todas</option></select>
+      </label>
+      <label>
+        <span>Tienda</span>
+        <select id="storeFilter">
+          <option value="">Todas las tiendas</option>
+          <option value="tienda1">Tienda 1</option>
+          <option value="tienda2">Tienda 2</option>
+          <option value="tienda3">Tienda 3</option>
+        </select>
+      </label>
+      <label class="check-filter">
+        <input id="availableOnly" type="checkbox">
+        <span>Solo disponibles</span>
+      </label>
+    </section>
+    <div id="inventoryStatus" class="inventory-status" role="status">Cargando inventario...</div>
+    <section id="inventoryGrid" class="inventory-grid" aria-live="polite"></section>
+  </main>
+
+  <dialog id="productDialog">
+    <form id="productForm" method="dialog">
+      <header class="dialog-header">
+        <h2 id="productFormTitle">Nuevo producto</h2>
+        <button id="closeDialogBtn" type="button" aria-label="Cerrar">×</button>
+      </header>
+      <input id="productId" type="hidden">
+      <div class="form-grid">
+        <label>Nombre *<input id="productName" required></label>
+        <label>Categoría *<input id="productCategory" list="categoryOptions" required placeholder="Accesorios"></label>
+        <datalist id="categoryOptions">
+          <option value="Celulares"></option><option value="Tablets"></option><option value="Accesorios"></option>
+          <option value="Repuestos"></option><option value="Herramientas"></option><option value="Cargadores"></option>
+          <option value="Pantallas"></option><option value="Baterías"></option><option value="Otros"></option>
+        </datalist>
+        <label>Marca<input id="productBrand"></label>
+        <label>Precio de venta *<input id="productSalePrice" type="number" min="0" step="0.01" required></label>
+        <label class="span-2">Imagen (URL)<input id="productImage" type="url" placeholder="https://..."></label>
+        <label>Tienda 1<input id="stockStore1" type="number" min="0" step="1" value="0"></label>
+        <label>Tienda 2<input id="stockStore2" type="number" min="0" step="1" value="0"></label>
+        <label>Tienda 3<input id="stockStore3" type="number" min="0" step="1" value="0"></label>
+        <label class="check-form"><input id="productActive" type="checkbox" checked><span>Producto activo</span></label>
+      </div>
+      <fieldset class="details-fieldset">
+        <legend>Detalles personalizados</legend>
+        <div id="detailsRows"></div>
+        <button id="addDetailBtn" class="secondary-btn" type="button">+ Agregar detalle</button>
+      </fieldset>
+      <div class="dialog-actions">
+        <button id="cancelDialogBtn" class="secondary-btn" type="button">Cancelar</button>
+        <button class="primary-btn" type="submit">Guardar producto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="imageDialog" class="image-dialog">
+    <button id="closeImageDialogBtn" type="button" aria-label="Cerrar imagen">×</button>
+    <img id="expandedProductImage" src="" alt="">
+  </dialog>
+
+  <script src="/shared/js/version-reset.js?v=2.1.0"></script>
+  <script src="/shared/js/config.js"></script>
+  <script src="/shared/js/messages.js"></script>
+  <script src="/shared/js/data/offline-store.js"></script>
+  <script src="/shared/js/request-cache.js"></script>
+  <script src="/shared/js/data/data-service.js"></script>
+  <script src="/shared/js/pwa-register.js"></script>
+  <script src="/modules/inventario/app.js"></script>
+</body>
+</html>

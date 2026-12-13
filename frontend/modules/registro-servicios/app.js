@@ -37,7 +37,7 @@ const validateSession = async () => {
             window.location.href = loginPath;
             return false;
         }
-        const res = await fetch(`${API}/auth/check`, { credentials: 'include' });
+        const res = await fetch(`${API}/auth/check`, { credentials: 'include', cache: 'no-store' });
         const data = await res.json();
         if (!res.ok || !data.logged) {
             localStorage.removeItem('user');
@@ -177,16 +177,16 @@ const loadServicios = async () => {
                 const utilidadValue = `S/.${Number(s.utilidad || 0).toFixed(2)}`;
                 return `
                 <tr>
-                    <td>${s.hora || (s.fechaRegistro ? new Date(s.fechaRegistro).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' }) : '--:--')}</td>
-                    <td>${tipoLabel}</td>
-                    <td>${escapeHtml(s.servicio || '-')}</td>
-                    <td>${escapeHtml(s.modelo || '-')}</td>
-                    <td class="money-positive">${precioValue}</td>
-                    <td class="money-negative">S/.${Number(s.costo || 0).toFixed(2)}</td>
-                    <td class="${Number(s.utilidad || 0) < 0 ? 'money-negative' : 'money-positive'}">${utilidadValue}</td>
-                    <td>
-                        <button class="btn-table" onclick="deleteServicio('${s.id}')">
-                            <i class="bi bi-trash3"></i>
+                    <td data-label="Hora">${s.hora || (s.fechaRegistro ? new Date(s.fechaRegistro).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' }) : '--:--')}</td>
+                    <td data-label="Tipo">${tipoLabel}</td>
+                    <td data-label="Trabajo">${escapeHtml(s.servicio || '-')}</td>
+                    <td data-label="Equipo / categoría">${escapeHtml(s.modelo || '-')}</td>
+                    <td data-label="Precio" class="money-positive">${precioValue}</td>
+                    <td data-label="Costo" class="money-negative">S/.${Number(s.costo || 0).toFixed(2)}</td>
+                    <td data-label="Utilidad" class="${Number(s.utilidad || 0) < 0 ? 'money-negative' : 'money-positive'}">${utilidadValue}</td>
+                    <td data-label="Acciones" class="service-actions">
+                        <button class="btn-table" type="button" aria-label="Eliminar registro" title="Eliminar registro" onclick="deleteServicio('${s.id}')">
+                            <i class="bi bi-trash3" aria-hidden="true"></i>
                         </button>
                     </td>
                 </tr>
@@ -247,38 +247,10 @@ const loadMonthlyAvance = async () => {
     try {
         const today = new Date();
         const year = today.getFullYear();
-        const month = today.getMonth(); // 0-based
-        const days = today.getDate(); // hasta hoy
-
-        const pad = (n) => (n < 10 ? '0' + n : '' + n);
-        const dates = [];
-        for (let d = 1; d <= days; d++) {
-            const dateStr = `${year}-${pad(month + 1)}-${pad(d)}`; // YYYY-MM-DD
-            dates.push(dateStr);
-        }
-
-        // Hacer peticiones en paralelo
-        const requests = dates.map(dt => window.DataService.get(`/servicios?fecha=${encodeURIComponent(dt)}`).catch(() => []));
-        const results = await Promise.all(requests);
-
-        let ingresos = 0;
-        let costos = 0;
-        let gastos = 0;
-
-        results.forEach(arr => {
-            const servicios = Array.isArray(arr) ? arr : (arr.servicios || []);
-            servicios.forEach(s => {
-                if (s.tipo === 'gasto') {
-                    gastos += Number(s.costo || 0);
-                } else {
-                    ingresos += Number(s.precio || 0);
-                    costos += Number(s.costo || 0);
-                }
-            });
-        });
-
-        const utilidadNeta = ingresos - costos - gastos;
-        const montoDelMes = utilidadNeta / 2;
+        const month = today.getMonth() + 1;
+        const summary = await window.DataService.get(`/servicios/monthly-summary?year=${year}&month=${month}`);
+        const utilidadNeta = Number(summary.utilidadNeta || 0);
+        const montoDelMes = Number(summary.montoTecnico ?? (utilidadNeta / 2));
         const el = document.getElementById('monthAmount');
         if (el) {
             el.textContent = `S/.${montoDelMes.toFixed(2)}`;
@@ -309,7 +281,7 @@ const updateFormMode = () => {
         precioInput.required = false;
         submitButton.innerHTML = '<i class="bi bi-save"></i> Registrar Gasto';
     } else {
-        modeloInput.placeholder = 'Ej: Samsung Galaxy S21';
+        modeloInput.placeholder = 'Ej. Samsung Galaxy A54';
         modeloInput.required = true;
         precioInput.disabled = false;
         precioInput.required = true;
@@ -412,10 +384,13 @@ const descargarReporte = async () => {
 // LOGOUT
 // ===============================
 const logout = async () => {
+    if (window.logoutSession) {
+        await window.logoutSession();
+        return;
+    }
+
     try {
-        await fetch(`${API}/auth/logout`, { method: 'POST', headers: getHeaders(), credentials: 'include' });
-    } catch (error) {
-        console.warn('[registro-servicios] No se pudo cerrar la sesion en servidor:', error);
+        await fetch(`${API}/auth/logout`, { method: 'POST', headers: getHeaders(), credentials: 'include', cache: 'no-store' });
     } finally {
         localStorage.removeItem('user');
         await window.OfflineStore?.deleteMeta?.('session-profile');

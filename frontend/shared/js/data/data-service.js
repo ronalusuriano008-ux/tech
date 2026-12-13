@@ -108,5 +108,5 @@
 
   window.DataService = { request, get: (path, options) => request(path, { ...options, method: 'GET' }), create: (path, body, options = {}) => request(path, { ...options, method: 'POST', headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }, body: JSON.stringify(body) }), update: (path, body, options = {}) => request(path, { ...options, method: options.method || 'PUT', headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }, body: JSON.stringify(body) }), delete: (path, options = {}) => request(path, { ...options, method: 'DELETE' }), sync };
   window.addEventListener('online', () => sync());
-  window.addEventListener('offline-operation-queued', () => { if ('serviceWorker' in navigator) navigator.serviceWorker.ready.then((r) => r.sync?.register('taller-tech-sync')).catch(() => {}); });
+  window.addEventListener('offline-operation-queued', () => { if ('serviceWorker' in navigator) navigator.serviceWorker.ready.then((r) => r.sync?.register('taller-tech-sync-v22')).catch(() => {}); });
 })();

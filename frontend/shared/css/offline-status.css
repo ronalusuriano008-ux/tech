@@ -1,1 +1,79 @@
-.offline-status{position:fixed;right:1rem;bottom:1rem;z-index:3000;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:.55rem .85rem;background:#172033;color:#e5eefb;box-shadow:0 8px 22px rgba(0,0,0,.25);font:600 .78rem system-ui}.offline-status[hidden]{display:none}.offline-status[data-state=offline]{color:#fbbf24}.offline-status[data-state=pending]{color:#fbbf24}.offline-status[data-state=syncing]{color:#7dd3fc}.offline-status[data-state=synced]{color:#6ee7b7}
+.offline-status {
+    position: fixed !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    left: auto !important;
+    top: auto !important;
+    z-index: 2000;
+    float: none !important;
+    width: 160px;
+    max-width: 160px;
+    min-width: 160px;
+    min-height: 32px;
+    margin: 0 !important;
+    padding: 0.48rem 0.72rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    contain: layout paint;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 999px;
+    background: rgba(11, 18, 32, 0.78);
+    color: #e5eefb;
+    box-shadow:
+        0 8px 24px rgba(2, 6, 23, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    font: 700 0.72rem/1 Inter, 'Segoe UI', system-ui, sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.offline-status[hidden] {
+    display: none !important;
+}
+
+.offline-status[data-state="offline"] {
+    color: #fbbf24;
+    border-color: rgba(251, 191, 36, 0.34);
+    background: rgba(78, 47, 9, 0.72);
+}
+
+.offline-status[data-state="pending"] {
+    color: #fde047;
+    border-color: rgba(253, 224, 71, 0.34);
+    background: rgba(78, 47, 9, 0.72);
+}
+
+.offline-status[data-state="syncing"] {
+    color: #7dd3fc;
+    border-color: rgba(125, 211, 252, 0.34);
+    background: rgba(12, 74, 110, 0.72);
+}
+
+.offline-status[data-state="synced"] {
+    color: #86efac;
+    border-color: rgba(134, 239, 172, 0.34);
+    background: rgba(20, 83, 45, 0.72);
+}
+
+@media (max-width: 520px) {
+    .offline-status {
+        right: 8px !important;
+        bottom: 8px !important;
+        left: auto !important;
+        top: auto !important;
+        max-width: calc(100vw - 16px);
+        min-height: 32px;
+        padding: 0.42rem 0.62rem;
+        font-size: 0.68rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .offline-status {
+        transition: none;
+    }
+}

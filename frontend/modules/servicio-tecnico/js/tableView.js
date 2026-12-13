@@ -9,7 +9,7 @@ const backupJsonBtn = document.getElementById('backupJsonBtn');
 
 document.addEventListener('DOMContentLoaded', async () => {
   try {
-    const res = await fetch(window.getApiUrl('/auth/check'), { credentials: 'include' });
+    const res = await fetch(window.getApiUrl('/auth/check'), { credentials: 'include', cache: 'no-store' });
     const data = await res.json();
     if (!data.logged) return window.redirectTo?.(window.AppConfig?.loginPath || '/login/index.html', { replace: true });
     const userInfoEl = document.getElementById('userInfo');

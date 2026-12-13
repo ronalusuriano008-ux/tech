@@ -554,6 +554,7 @@ tbody tr:hover td { background: rgba(0, 243, 255, 0.05) !important; }
     padding: 0;
     margin: 0;
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 0.65rem;
 }
 
@@ -561,42 +562,137 @@ tbody tr:hover td { background: rgba(0, 243, 255, 0.05) !important; }
     display: block;
     background: #12121a;
     border-radius: 10px;
-    padding: 0.8rem 0.9rem;
-    margin-bottom: 0;
+    padding: 0.75rem;
+    margin: 0;
     border: 1px solid #2a2a3a;
     transition: border-color 0.2s ease, transform 0.2s ease;
     position: relative;
     overflow: hidden;
-    animation: fadeInUp 0.3s ease;
 }
 
 .tech-card:hover {
     transform: translateY(-1px);
     border-color: var(--neon-blue);
-    box-shadow: none;
 }
 
-.tech-card::before {
-    display: none;
+.tech-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
 }
 
-.tech-card.top-1,
-.tech-card.top-2,
-.tech-card.top-3 {
-    border-color: #2a2a3a;
-    box-shadow: none;
-}
-
-.tech-card.top-1 .tech-card-title,
-.tech-card.top-2 .tech-card-title,
-.tech-card.top-3 .tech-card-title {
+.tech-card-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     color: #dfe7f5;
+    font-size: 0.82rem;
+    font-weight: 700;
 }
 
-.tech-card .tech-value {
-    color: #4ade80;
-    font-size: 1.1rem;
-    margin-top: 0.25rem;
+.tech-count {
+    flex-shrink: 0;
+    color: #8a8a9a;
+    font-size: 0.68rem;
+    background: #1a1a24;
+    border: 1px solid #2a2a3a;
+    border-radius: 999px;
+    padding: 0.18rem 0.45rem;
+}
+
+.tech-card-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.tech-card-summary-three {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.tech-summary-left {
+    text-align: left;
+}
+
+.tech-summary-center {
+    text-align: center;
+}
+
+.tech-share-izquierdo {
+    display: block;
+    background: #38bdf8;
+}
+
+.tech-share-derecho {
+    display: block;
+    background: linear-gradient(90deg, #22c55e, #4ade80);
+}
+
+.tech-summary-item {
+    min-width: 0;
+}
+
+.tech-summary-right {
+    text-align: right;
+}
+
+.tech-summary-item small,
+.tech-detail-grid small {
+    display: block;
+    color: #8a8a9a;
+    font-size: 0.62rem;
+    line-height: 1.2;
+    margin-bottom: 0.15rem;
+}
+
+.tech-summary-item strong {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.2;
+}
+
+.tech-share-bar {
+    height: 5px;
+    display: flex;
+    gap: 2px;
+    margin: 0.55rem 0 0.35rem;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #2a2a3a;
+}
+
+.tech-share-tecnico {
+    display: block;
+    background: linear-gradient(90deg, #22c55e, #4ade80);
+}
+
+.tech-share-restante {
+    display: block;
+    background: #6b7280;
+}
+
+.tech-card-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.28rem 0;
+    border: 0;
+    background: transparent;
+    color: #8a8a9a;
+    font-size: 0.68rem;
+    cursor: pointer;
+}
+
+.tech-card-toggle i {
+    transition: transform 0.2s ease;
+}
+
+.tech-card.is-expanded .tech-card-toggle i {
+    transform: rotate(180deg);
 }
 
 .tech-card .tech-detail {
@@ -607,64 +703,40 @@ tbody tr:hover td { background: rgba(0, 243, 255, 0.05) !important; }
     display: block;
 }
 
+.tech-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid #2a2a3a;
+}
+
+.tech-detail-grid div {
+    min-width: 0;
+    background: #171722;
+    border: 1px solid #252535;
+    border-radius: 7px;
+    padding: 0.42rem;
+}
+
+.tech-detail-grid strong {
+    display: block;
+    color: #dfe7f5;
+    font-size: 0.72rem;
+    line-height: 1.15;
+}
+
 @keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+    #techMetrics {
+        grid-template-columns: 1fr;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 
-/* ==========================================
-   ESTILOS PARA FORMULARIOS CON SELECTORES
-   ========================================== */
-
-.grid-form-admin select {
-    width: 100%;
-    padding: 0.6rem;
-    border: 1px solid #2a2a3a;
-    border-radius: 6px;
-    background-color: var(--bg-card);
-    color: var(--text-main);
-    font-size: 1rem;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.grid-form-admin select:focus {
-    outline: none;
-    border-color: var(--neon-blue);
-    box-shadow: 0 0 8px rgba(0, 243, 255, 0.3);
-}
-
-.grid-form-admin select option {
-    background: var(--bg-dark);
-    color: var(--text-main);
-}
-
-/* ==========================================
-   ESTILOS PARA GRUPOS DE BOTONES
-   ========================================== */
-
-.button-group {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-}
-
-.button-group .btn-futurist {
-    flex: 1;
-    min-width: 150px;
-}
-
-@media (max-width: 768px) {
-    .button-group {
-        flex-direction: column;
-    }
-    
-    .button-group .btn-futurist {
-        width: 100%;
+    .tech-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

@@ -82,7 +82,7 @@ window.deleteMonth = async () => {
 document.addEventListener('DOMContentLoaded', async () => {
     // Cargar info de usuario
     try {
-        const res = await fetch(window.getApiUrl('/auth/check'), { credentials: 'include' });
+        const res = await fetch(window.getApiUrl('/auth/check'), { credentials: 'include', cache: 'no-store' });
         const data = await res.json();
         if (!data.logged) return window.redirectTo?.(window.AppConfig?.loginPath || '/login/index.html', { replace: true });
         const userName = data.user?.nombre || data.user?.username || 'Usuario';

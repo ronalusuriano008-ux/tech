@@ -46,6 +46,21 @@
         return stack;
     }
 
+    function updateStackPositions(stack) {
+        const messages = [...stack.querySelectorAll('.app-message')];
+        while (messages.length > 4) {
+            messages.shift().remove();
+        }
+
+        const visibleMessages = [...stack.querySelectorAll('.app-message')];
+        visibleMessages.forEach((message, index) => {
+            const reverseIndex = visibleMessages.length - index - 1;
+            message.style.setProperty('--stack-index', String(reverseIndex));
+            message.style.setProperty('--stack-z', String(2147483640 + index));
+            message.dataset.stackDepth = String(reverseIndex);
+        });
+    }
+
     function getNetworkMessage(error, fallback) {
         if (typeof fallback === 'string' && fallback.trim()) return fallback;
         if (!navigator.onLine) return networkMessages.offline;
@@ -90,16 +105,24 @@
         `;
 
         const close = () => {
+            if (message.classList.contains('is-closing')) return;
+            message.classList.add('is-closing');
             message.classList.remove('is-visible');
-            window.setTimeout(() => message.remove(), 180);
+            window.setTimeout(() => {
+                message.remove();
+                updateStackPositions(stack);
+            }, 180);
         };
 
         message.querySelector('.app-message__close').addEventListener('click', close);
         stack.appendChild(message);
+        updateStackPositions(stack);
         window.requestAnimationFrame(() => message.classList.add('is-visible'));
 
         const duration = Number.isFinite(options.duration) ? options.duration : 3600;
         if (duration > 0) window.setTimeout(close, duration);
+
+        updateStackPositions(stack);
 
         return close;
     }

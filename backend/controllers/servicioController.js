@@ -5,9 +5,9 @@ const { getLocalTimeString } = require('../utils/dateUtils');
 
 const getServicios = async (req, res) => {
     try {
-        const { fecha } = req.query;
+        const { fecha, year, month } = req.query;
         const userId = req.user.role === 'TECNICO' ? req.user.id : undefined;
-        const servicios = await servicioService.getServicios(fecha, userId);
+        const servicios = await servicioService.getServicios(fecha, userId, year, month);
         res.json(servicios);
     } catch (error) {
         res.status(500).json({ message: 'Error al obtener servicios' });
@@ -91,6 +91,21 @@ const deleteServicio = async (req, res) => {
         res.json({ message: 'Servicio eliminado' });
     } catch (error) {
         res.status(500).json({ message: 'Error al eliminar servicio' });
+    }
+};
+
+const getMonthlySummary = async (req, res) => {
+    try {
+        const year = Number(req.query.year);
+        const month = Number(req.query.month);
+        if (!Number.isInteger(year) || !Number.isInteger(month) || month < 1 || month > 12) {
+            return res.status(400).json({ message: 'year y month son obligatorios' });
+        }
+        const userId = req.user.role === 'TECNICO' ? req.user.id : undefined;
+        const summary = await servicioService.getMonthlySummary(year, month, userId);
+        res.json({ ...summary, montoTecnico: Number(summary.utilidadNeta || 0) / 2 });
+    } catch (error) {
+        res.status(500).json({ message: 'Error al obtener resumen mensual' });
     }
 };
 
@@ -272,4 +287,4 @@ const getMetrics = async (req, res) => {
 };
 
 
-module.exports = { getServicios, createServicio, updateServicio, deleteServicio, getMetrics };
+module.exports = { getServicios, createServicio, updateServicio, deleteServicio, getMetrics, getMonthlySummary };

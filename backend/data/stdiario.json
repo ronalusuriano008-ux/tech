@@ -834,6 +834,689 @@
           "yape": 0
         },
         "comment": "ST1- DESCANSO"
+      },
+      {
+        "day": 14,
+        "st1": {
+          "cash": 0,
+          "yape": 25
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        },
+        "comment": "Descanso del st2"
+      },
+      {
+        "day": 15,
+        "st1": {
+          "cash": 26,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 10,
+          "yape": 0
+        }
+      },
+      {
+        "day": 16,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        },
+        "comment": "Compra de zócalos st1"
+      },
+      {
+        "day": 17,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 98.8,
+          "yape": 0
+        },
+        "comment": "permiso st1"
+      },
+      {
+        "day": 18,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 22,
+          "yape": 0
+        },
+        "comment": "Permiso del ST1"
+      },
+      {
+        "day": 19,
+        "st1": {
+          "cash": 25,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 27.5
+        }
+      },
+      {
+        "day": 20,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        },
+        "comment": "DESCANSO DEL ST1, NO HUBO SERVICIOS."
+      },
+      {
+        "day": 21,
+        "st1": {
+          "cash": 52.5,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        },
+        "comment": "descanso del st2"
+      },
+      {
+        "day": 22,
+        "st1": {
+          "cash": 25,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 6,
+          "yape": 0
+        }
+      },
+      {
+        "day": 23,
+        "st1": {
+          "cash": 27.5,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        },
+        "comment": "no hubo servicios en st2"
+      },
+      {
+        "day": 24,
+        "st1": {
+          "cash": 0,
+          "yape": 70
+        },
+        "st2": {
+          "cash": 12.5,
+          "yape": 0
+        }
+      },
+      {
+        "day": 25,
+        "st1": {
+          "cash": 75,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 12,
+          "yape": 0
+        }
+      },
+      {
+        "day": 26,
+        "st1": {
+          "cash": 15,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 9.5,
+          "yape": 0
+        }
+      },
+      {
+        "day": 27,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 38.8,
+          "yape": 0
+        },
+        "comment": "Descanso del st1"
+      },
+      {
+        "day": 28,
+        "st1": {
+          "cash": 17.5,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        },
+        "comment": "Descabso del st2"
+      },
+      {
+        "day": 29,
+        "st1": {
+          "cash": 0,
+          "yape": 37.5
+        },
+        "st2": {
+          "cash": 15,
+          "yape": 0
+        }
+      },
+      {
+        "day": 30,
+        "st1": {
+          "cash": 38,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 26,
+          "yape": 0
+        }
+      },
+      {
+        "day": 31,
+        "st1": {
+          "cash": 42,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 38.5,
+          "yape": 0
+        }
+      }
+    ]
+  },
+  "2026-11": {
+    "year": 2026,
+    "month": 11,
+    "days": [
+      {
+        "day": 1,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 28,
+          "yape": 0
+        },
+        "comment": "st1 permiso de votacion"
+      },
+      {
+        "day": 2,
+        "st1": {
+          "cash": 30,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 12,
+          "yape": 0
+        }
+      },
+      {
+        "day": 3,
+        "st1": {
+          "cash": 27.5,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 13.8
+        }
+      },
+      {
+        "day": 4,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        },
+        "comment": "no hubo atención por motivo del paro"
+      },
+      {
+        "day": 5,
+        "st1": {
+          "cash": 43.5,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 3.5
+        }
+      },
+      {
+        "day": 6,
+        "st1": {
+          "cash": 41.5,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        }
+      },
+      {
+        "day": 7,
+        "st1": {
+          "cash": 53.5,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 10,
+          "yape": 0
+        }
+      },
+      {
+        "day": 8,
+        "st1": {
+          "cash": 66.5,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 22.5,
+          "yape": 0
+        }
+      },
+      {
+        "day": 9,
+        "st1": {
+          "cash": 10,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 10,
+          "yape": 0
+        }
+      },
+      {
+        "day": 10,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 12.5,
+          "yape": 0
+        }
+      },
+      {
+        "day": 11,
+        "st1": {
+          "cash": 30,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        }
+      },
+      {
+        "day": 12,
+        "st1": {
+          "cash": 10,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 16,
+          "yape": 0
+        }
+      },
+      {
+        "day": 13,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 10,
+          "yape": 0
+        }
+      },
+      {
+        "day": 14,
+        "st1": {
+          "cash": 12.5,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 18,
+          "yape": 0
+        }
+      },
+      {
+        "day": 15,
+        "st1": {
+          "cash": 63.5,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        },
+        "comment": "st2 sin atencion"
+      },
+      {
+        "day": 16,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        },
+        "comment": "sin servicios"
+      },
+      {
+        "day": 17,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        },
+        "comment": "sim servicios huelga"
+      },
+      {
+        "day": 18,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        },
+        "comment": "sin servicios huelga"
+      },
+      {
+        "day": 19,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 24.3,
+          "yape": 0
+        },
+        "comment": "ST1 EN DESCANSO"
+      },
+      {
+        "day": 20,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 22.5,
+          "yape": 0
+        },
+        "comment": "ST1 DESCANSO"
+      },
+      {
+        "day": 21,
+        "st1": {
+          "cash": 50,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 56.5,
+          "yape": 0
+        }
+      },
+      {
+        "day": 22,
+        "st1": {
+          "cash": 93.5,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 41,
+          "yape": 0
+        }
+      },
+      {
+        "day": 23,
+        "st1": {
+          "cash": 0,
+          "yape": 46
+        },
+        "st2": {
+          "cash": 29.5,
+          "yape": 0
+        }
+      },
+      {
+        "day": 24,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        },
+        "comment": "ST1 EN DESCANSO ST2 NO HUBO NADA"
+      },
+      {
+        "day": 25,
+        "st1": {
+          "cash": 40.8,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        },
+        "comment": "DESCANSO ST2"
+      },
+      {
+        "day": 26,
+        "st1": {
+          "cash": 30,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 25.5,
+          "yape": 0
+        }
+      },
+      {
+        "day": 27,
+        "st1": {
+          "cash": 59.5,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 11.3
+        }
+      },
+      {
+        "day": 28,
+        "st1": {
+          "cash": 31,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 33.5,
+          "yape": 0
+        }
+      },
+      {
+        "day": 29,
+        "st1": {
+          "cash": 75,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 12,
+          "yape": 0
+        }
+      },
+      {
+        "day": 30,
+        "st1": {
+          "cash": 46.5,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 19,
+          "yape": 0
+        }
+      }
+    ]
+  },
+  "2026-12": {
+    "year": 2026,
+    "month": 12,
+    "days": [
+      {
+        "day": 1,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        },
+        "comment": "DESCANSO ST1, SIN SRV. ST2"
+      },
+      {
+        "day": 2,
+        "st1": {
+          "cash": 45,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        }
+      },
+      {
+        "day": 3,
+        "st1": {
+          "cash": 0,
+          "yape": 41.5
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        }
+      },
+      {
+        "day": 4,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        },
+        "comment": "no hubo servicios"
+      },
+      {
+        "day": 5,
+        "st1": {
+          "cash": 0,
+          "yape": 50
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        }
+      },
+      {
+        "day": 6,
+        "st1": {
+          "cash": 0,
+          "yape": 95
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        }
+      },
+      {
+        "day": 7,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 16.5,
+          "yape": 0
+        }
+      },
+      {
+        "day": 8,
+        "st1": {
+          "cash": 0,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 25.5,
+          "yape": 0
+        }
+      },
+      {
+        "day": 9,
+        "st1": {
+          "cash": 58.5,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 34.5,
+          "yape": 0
+        }
+      },
+      {
+        "day": 10,
+        "st1": {
+          "cash": 12.5,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        },
+        "comment": "se le pago a wilmer 90 soles del st1"
+      },
+      {
+        "day": 11,
+        "st1": {
+          "cash": 27.5,
+          "yape": 0
+        },
+        "st2": {
+          "cash": 0,
+          "yape": 0
+        }
       }
     ]
   }

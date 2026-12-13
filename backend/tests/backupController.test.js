@@ -39,6 +39,7 @@ test('exportBackup incluye todos los JSON presentes en la carpeta de datos', asy
       exportBackup({}, res).catch(reject);
     });
 
+    assert.ok(payload.inventario);
     assert.ok(payload.stdiario);
     assert.ok(payload.tdiario);
   } finally {

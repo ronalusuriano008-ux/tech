@@ -21,7 +21,7 @@ const getHeaders = () => ({
 
 const checkSession = async () => {
     try {
-        const res = await fetch(`${API}/auth/check`, { credentials: 'include' });
+        const res = await fetch(`${API}/auth/check`, { credentials: 'include', cache: 'no-store' });
         const data = await res.json();
         if (!res.ok || !data.logged) throw new Error('No autenticado');
 
@@ -300,14 +300,103 @@ const loadMetrics = async () => {
                     const valorPorcentaje =
                         Number(val.valorPorcentaje ?? val.pagoTecnico ?? 0);
 
+                    const montoIzquierdo =
+                        Math.round((utilidadNeta * 0.25) * 100) / 100;
+
+                    const montoDerecho =
+                        Math.round((utilidadNeta * 0.50) * 100) / 100;
+
+                    const montoRestante =
+                        Math.round((utilidadNeta - montoIzquierdo - montoDerecho) * 100) / 100;
+
+                    // Mantiene el pago principal del técnico en 50%.
                     const pagoTecnico =
-                        Number(val.pagoTecnico ?? valorPorcentaje ?? 0);
+                        montoDerecho;
+
+                    const ingresos =
+                        Number(val.ingresos || 0);
+
+                    const costos =
+                        Number(val.costos || 0);
+
+                    const gastos =
+                        Number(val.gastos || 0);
+
+                    const utilidadBruta =
+                        Number(val.utilidadBruta || 0);
+
+                    const porcentajeSeguro =
+                        Math.min(100, Math.max(0, porcentaje));
+
+                    const porcentajeRestante =
+                        Math.round((100 - porcentajeSeguro) * 100) / 100;
+
+                    const safeNombre = escapeHtml(nombre);
 
                     return `
-                        <li class="tech-card">
-                            <div class="tech-card-line">
-                                <span class="tech-card-title">${nombre}</span>
-                                <span class="tech-value">S/.${utilidadNeta.toFixed(2)}</span>
+                        <li class="tech-card ${index < 3 ? `top-${index + 1}` : ''}" data-tech-card>
+                            <div class="tech-card-header">
+                                <span class="tech-card-title">${safeNombre}</span>
+                                <span class="tech-count">${cantidadServicios} servicio${cantidadServicios === 1 ? '' : 's'}</span>
+                            </div>
+
+                            <div class="tech-card-summary tech-card-summary-three">
+                                <div class="tech-summary-item tech-summary-left">
+                                    <small>25% izquierdo</small>
+                                    <strong class="${montoIzquierdo < 0 ? 'money-negative' : 'money-positive'}">S/.${montoIzquierdo.toFixed(2)}</strong>
+                                </div>
+                                <div class="tech-summary-item tech-summary-center">
+                                    <small>Utilidad neta</small>
+                                    <strong class="${utilidadNeta < 0 ? 'money-negative' : 'money-positive'}">S/.${utilidadNeta.toFixed(2)}</strong>
+                                </div>
+                                <div class="tech-summary-item tech-summary-right">
+                                    <small>50% derecho</small>
+                                    <strong class="${montoDerecho < 0 ? 'money-negative' : 'money-positive'}">S/.${montoDerecho.toFixed(2)}</strong>
+                                </div>
+                            </div>
+
+                            <div class="tech-share-bar" aria-label="25% izquierdo, 50% derecho y 25% restante">
+                                <span class="tech-share-izquierdo" style="width:25%"></span>
+                                <span class="tech-share-restante" style="width:25%"></span>
+                                <span class="tech-share-derecho" style="width:50%"></span>
+                            </div>
+
+                            <button class="tech-card-toggle" type="button" aria-expanded="false">
+                                <span>Ver detalle</span>
+                                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                            </button>
+
+                            <div class="tech-detail">
+                                <div class="tech-detail-grid">
+                                    <div>
+                                        <small>Ingresos</small>
+                                        <strong>S/.${ingresos.toFixed(2)}</strong>
+                                    </div>
+                                    <div>
+                                        <small>Costos</small>
+                                        <strong class="money-negative">S/.${costos.toFixed(2)}</strong>
+                                    </div>
+                                    <div>
+                                        <small>Gastos</small>
+                                        <strong class="money-negative">S/.${gastos.toFixed(2)}</strong>
+                                    </div>
+                                    <div>
+                                        <small>Utilidad bruta</small>
+                                        <strong class="${utilidadBruta < 0 ? 'money-negative' : 'money-positive'}">S/.${utilidadBruta.toFixed(2)}</strong>
+                                    </div>
+                                    <div>
+                                        <small>25% izquierdo</small>
+                                        <strong>S/.${montoIzquierdo.toFixed(2)}</strong>
+                                    </div>
+                                    <div>
+                                        <small>50% derecho</small>
+                                        <strong>S/.${montoDerecho.toFixed(2)}</strong>
+                                    </div>
+                                    <div>
+                                        <small>25% restante</small>
+                                        <strong>S/.${montoRestante.toFixed(2)}</strong>
+                                    </div>
+                                </div>
                             </div>
                         </li>
                     `;
@@ -316,6 +405,16 @@ const loadMetrics = async () => {
 
         document.querySelectorAll('.section-toggle').forEach((button) => {
             button.addEventListener('click', toggleSection);
+        });
+
+        document.querySelectorAll('[data-tech-card] .tech-card-toggle').forEach((button) => {
+            button.addEventListener('click', () => {
+                const card = button.closest('[data-tech-card]');
+                const isExpanded = card.classList.toggle('is-expanded');
+                button.setAttribute('aria-expanded', String(isExpanded));
+                const label = button.querySelector('span');
+                if (label) label.textContent = isExpanded ? 'Ocultar detalle' : 'Ver detalle';
+            });
         });
 
     } catch (error) {
@@ -647,13 +746,16 @@ const descargarReporteImagen = async () => {
 // LOGOUT
 // ===============================
 const logout = async () => {
+    if (window.logoutSession) {
+        await window.logoutSession({ loginPath });
+        return;
+    }
+
     try {
-        await fetch(`${API}/auth/logout`, { method: 'POST', headers: getHeaders(), credentials: 'include' });
-    } catch (error) {
-        console.warn('[admin-panel] No se pudo cerrar la sesion en servidor:', error);
+        await fetch(`${API}/auth/logout`, { method: 'POST', headers: getHeaders(), credentials: 'include', cache: 'no-store' });
     } finally {
         localStorage.removeItem('user');
-        window.redirectTo?.(window.AppConfig?.loginPath || '/login/index.html', { replace: true });
+        window.redirectTo?.(loginPath, { replace: true });
     }
 };
 

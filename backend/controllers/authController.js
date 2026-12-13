@@ -2,7 +2,16 @@
 const userService = require('../services/userService');
 const isProduction = process.env.NODE_ENV === 'production';
 
+const setNoCacheHeaders = (res) => {
+    if (typeof res.set !== 'function') return;
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+    res.set('Pragma', 'no-cache');
+    res.set('Expires', '0');
+};
+
 const login = async (req, res) => {
+    setNoCacheHeaders(res);
+
     try {
         const { usuario, username, password } = req.body || {};
         const loginUser = usuario || username;
@@ -36,6 +45,8 @@ const login = async (req, res) => {
 };
 
 const logout = (req, res) => {
+    setNoCacheHeaders(res);
+
     req.session.destroy((error) => {
         if (error) {
             return res.status(500).json({ message: 'No se pudo cerrar la sesión' });
@@ -47,12 +58,20 @@ const logout = (req, res) => {
             sameSite: isProduction ? 'none' : 'lax',
             path: '/'
         });
+        res.clearCookie('tt.sid', {
+            httpOnly: true,
+            secure: false,
+            sameSite: 'lax',
+            path: '/'
+        });
 
         return res.json({ loggedOut: true });
     });
 };
 
 const checkSession = (req, res) => {
+    setNoCacheHeaders(res);
+
     if (!req.session?.user) {
         return res.status(401).json({ logged: false });
     }

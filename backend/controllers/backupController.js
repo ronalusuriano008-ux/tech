@@ -11,7 +11,8 @@ const DEFAULT_COLLECTIONS = {
     inventario: ['inventario', 'inventarioItems', 'items', 'productos'],
     config: ['config', 'configuration', 'configuracion', 'settings'],
     stdiario: ['stdiario', 'diarioTecnico', 'tecnicoDiary'],
-    tdiario: ['tdiario', 'diarioTiendas', 'tiendaDiary']
+    tdiario: ['tdiario', 'diarioTiendas', 'tiendaDiary'],
+    servicios_consolidaciones: ['servicios_consolidaciones', 'consolidacionesServicios', 'servicioConsolidations']
 };
 
 const getDataFiles = async () => {

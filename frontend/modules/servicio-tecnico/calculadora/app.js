@@ -18,29 +18,7 @@ const validateSession = async () => {
     }
 
     try {
-        const res = await fetch(`${window.AppConfig?.apiBaseUrl || '/api'}/auth/check`, { credentials: 'include' });
-        const data = await res.json();
-        if (!res.ok || !data.logged) {
-            localStorage.removeItem('user');
-            window.redirectTo?.(loginPath, { replace: true });
-            return false;
-        }
-        return true;
-    } catch (error) {
-        localStorage.removeItem('user');
-        window.redirectTo?.(loginPath, { replace: true });
-        return false;
-    }
-};
-
-const validateSession = async () => {
-    if (!user) {
-        window.redirectTo?.(loginPath, { replace: true });
-        return false;
-    }
-
-    try {
-        const res = await fetch(`${window.AppConfig?.apiBaseUrl || '/api'}/auth/check`, { credentials: 'include' });
+        const res = await fetch(`${window.AppConfig?.apiBaseUrl || '/api'}/auth/check`, { credentials: 'include', cache: 'no-store' });
         const data = await res.json();
         if (!res.ok || !data.logged) {
             localStorage.removeItem('user');
@@ -110,12 +88,16 @@ const calculate = () => {
 };
 
 const logout = async () => {
+    if (window.logoutSession) {
+        await window.logoutSession();
+        return;
+    }
+
     try {
-        await fetch(`${window.AppConfig?.apiBaseUrl || '/api'}/auth/logout`, { method: 'POST', headers, credentials: 'include' });
-    } catch (error) {
-        console.warn('[calculadora] No se pudo cerrar la sesion en servidor:', error);
+        await fetch(`${window.AppConfig?.apiBaseUrl || '/api'}/auth/logout`, { method: 'POST', headers, credentials: 'include', cache: 'no-store' });
     } finally {
         localStorage.removeItem('user');
+        await window.OfflineStore?.deleteMeta?.('session-profile');
         window.redirectTo?.(window.AppConfig?.loginPath || '/login/index.html', { replace: true });
     }
 };

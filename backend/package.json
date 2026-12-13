@@ -1,6 +1,6 @@
 {
   "name": "control-ingresos-backend",
-  "version": "1.4.0",
+  "version": "2.1.0",
   "description": "Backend del sistema de control de ingresos",
   "main": "server.js",
   "scripts": {

@@ -1,0 +1,182 @@
+/* Estilo navideño global refinado: conserva la identidad azul oscuro original. */
+:root {
+  --christmas-red: #ef4444;
+  --christmas-red-soft: rgba(239, 68, 68, 0.08);
+  --christmas-green: #22c55e;
+  --christmas-green-soft: rgba(34, 197, 94, 0.07);
+  --christmas-gold: #fbbf24;
+  --christmas-snow: rgba(224, 242, 254, 0.9);
+  --christmas-blue: #0f172a;
+  --christmas-blue-soft: #172033;
+}
+
+html,
+body {
+  background:
+    radial-gradient(circle at 8% 12%, rgba(56, 189, 248, 0.10) 0, transparent 180px),
+    radial-gradient(circle at 92% 18%, var(--christmas-green-soft) 0, transparent 220px),
+    linear-gradient(180deg, var(--christmas-blue) 0%, #111827 100%) !important;
+  color: #e5eefb !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 5px;
+  z-index: 10000;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 5px 2px, var(--christmas-gold) 0 2px, transparent 2.5px),
+    linear-gradient(90deg,
+      var(--christmas-red) 0 7%,
+      var(--christmas-gold) 7% 8.5%,
+      var(--christmas-green) 8.5% 16%,
+      #f8fafc 16% 17.5%,
+      var(--christmas-red) 17.5% 26%,
+      var(--christmas-green) 26% 34%,
+      var(--christmas-gold) 34% 35.5%,
+      #f8fafc 35.5% 44%,
+      var(--christmas-green) 44% 52%,
+      var(--christmas-red) 52% 60%,
+      #f8fafc 60% 61.5%,
+      var(--christmas-gold) 61.5% 70%,
+      var(--christmas-green) 70% 78%,
+      var(--christmas-red) 78% 86%,
+      #f8fafc 86% 87.5%,
+      var(--christmas-green) 87.5% 100%);
+  box-shadow: 0 2px 10px rgba(34, 197, 94, 0.12);
+}
+
+body::after {
+  content: "❄";
+  position: fixed;
+  right: 12px;
+  bottom: 8px;
+  z-index: 10000;
+  color: var(--christmas-snow);
+  opacity: 0.32;
+  font-size: 18px;
+  line-height: 1;
+  pointer-events: none;
+  text-shadow:
+    -72px -36px 0 rgba(224, 242, 254, 0.12),
+    -132px -94px 0 rgba(224, 242, 254, 0.08),
+    -220px -20px 0 rgba(224, 242, 254, 0.10),
+    -310px -70px 0 rgba(224, 242, 254, 0.07);
+}
+
+.app-topbar,
+.header-futurist,
+.card-futurist,
+.login-card,
+.metric-card,
+.resumen-item,
+.resumen-card,
+.config-strip,
+.checkbox-wrapper,
+.table-container,
+.app-page-card,
+.app-card,
+.app-modal,
+.card-metric,
+.card,
+.panel,
+.table-responsive,
+.product-card {
+  border-top: 1px solid rgba(56, 189, 248, 0.20) !important;
+  background-color: rgba(23, 32, 51, 0.94) !important;
+  box-shadow:
+    inset 0 2px 0 rgba(56, 189, 248, 0.08),
+    0 14px 34px rgba(2, 6, 23, 0.24) !important;
+}
+
+.header-futurist,
+.app-topbar,
+.app-sidebar,
+.inventory-toolbar {
+  position: relative;
+}
+
+.header-futurist::after,
+.app-topbar::after,
+.inventory-toolbar::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  bottom: 7px;
+  width: 28px;
+  height: 1px;
+  opacity: 0.55;
+  background: linear-gradient(90deg, var(--christmas-red), var(--christmas-gold), var(--christmas-green));
+  box-shadow: 8px 0 8px rgba(34, 197, 94, 0.16);
+}
+
+.btn-futurist,
+.btn-primary,
+.app-button-fill,
+.chat-send-btn,
+.primary-btn {
+  border-color: rgba(56, 189, 248, 0.24) !important;
+  box-shadow:
+    0 8px 20px rgba(56, 189, 248, 0.08),
+    0 8px 20px rgba(34, 197, 94, 0.04) !important;
+}
+
+.btn-futurist:hover,
+.btn-primary:hover,
+.app-button-fill:hover,
+.chat-send-btn:hover,
+.primary-btn:hover {
+  border-color: rgba(251, 191, 36, 0.38) !important;
+}
+
+.status.available,
+.text-success,
+.money-positive {
+  text-shadow: 0 0 12px rgba(34, 197, 94, 0.12);
+}
+
+.table thead th,
+th {
+  border-bottom-color: rgba(34, 197, 94, 0.24) !important;
+}
+
+.inventory-toolbar .eyebrow {
+  padding-left: 10px;
+  border-left: 3px solid var(--christmas-red);
+  border-image: linear-gradient(var(--christmas-red), var(--christmas-green)) 1;
+}
+
+@media (max-width: 640px) {
+  body::after {
+    right: 8px;
+    bottom: 6px;
+    opacity: 0.22;
+  }
+
+  .header-futurist::after,
+  .app-topbar::after,
+  .inventory-toolbar::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body::before {
+    animation: christmas-border-glow 4.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes christmas-border-glow {
+  from { filter: brightness(0.88) saturate(0.92); }
+  to { filter: brightness(1.12) saturate(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  body::before * {
+    animation: none !important;
+  }
+}

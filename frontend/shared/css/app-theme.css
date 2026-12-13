@@ -1,62 +1,116 @@
 /* Shared subpage polish. Loaded after local page styles. */
 :root {
     --neon-blue: #38bdf8;
-    --neon-purple: #a78bfa;
-    --bg-dark: #0f172a;
-    --bg-card: #172033;
-    --text-main: #e5eefb;
-    --text-muted-app: #9fb0c7;
-    --border-app: rgba(148, 163, 184, 0.18);
-    --success-app: #34d399;
+    --neon-purple: #8b5cf6;
+    --bg-dark: #0b1220;
+    --bg-card: #111827;
+    --text-main: #eef4ff;
+    --text-muted-app: #a7b5c9;
+    --border-app: rgba(148, 163, 184, 0.16);
+    --border-app-strong: rgba(56, 189, 248, 0.28);
+    --success-app: #22c55e;
     --danger-app: #fb7185;
     --warning-app: #fbbf24;
-    --radius-app: 8px;
+    --info-app: #38bdf8;
+    --radius-app: 10px;
+    --radius-app-sm: 8px;
+    --shadow-app: 0 10px 28px rgba(2, 6, 23, 0.22);
+    --shadow-app-hover: 0 16px 36px rgba(2, 6, 23, 0.30);
+}
+
+html {
+    scrollbar-gutter: stable both-edges;
 }
 
 body {
     background:
-        radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 32rem),
-        linear-gradient(180deg, #0f172a 0%, #111827 100%) !important;
+        radial-gradient(circle at 12% -10%, rgba(56, 189, 248, 0.10), transparent 28rem),
+        radial-gradient(circle at 100% 20%, rgba(139, 92, 246, 0.08), transparent 24rem),
+        linear-gradient(180deg, #0b1220 0%, #111827 100%) !important;
     color: var(--text-main) !important;
 }
 
+/* Jerarquía visual consistente para toda la aplicación */
 .header-futurist,
+.app-topbar,
 .card-futurist,
 .login-card,
 .metric-card,
 .resumen-item,
+.resumen-card,
 .config-strip,
 .checkbox-wrapper,
-.table-container {
-    border-color: var(--border-app) !important;
+.table-container,
+.app-page-card,
+.app-card,
+.app-modal,
+.card-metric,
+.card,
+.panel,
+.table-responsive,
+.product-card {
+    border: 1px solid var(--border-app) !important;
     border-radius: var(--radius-app) !important;
-    box-shadow: 0 14px 34px rgba(2, 6, 23, 0.24) !important;
+    background: linear-gradient(145deg, rgba(23, 32, 51, 0.96), rgba(17, 24, 39, 0.96)) !important;
+    box-shadow: var(--shadow-app) !important;
+}
+
+.header-futurist,
+.app-topbar {
+    border-radius: 0 0 var(--radius-app) var(--radius-app) !important;
+    background: rgba(11, 18, 32, 0.94) !important;
+    backdrop-filter: blur(14px);
 }
 
 .card-futurist,
+.app-card,
+.app-page-card,
+.resumen-card,
+.table-container,
+.panel {
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.card-futurist:hover,
+.app-card:hover,
+.app-page-card:hover,
+.resumen-card:hover,
+.table-container:hover,
+.panel:hover {
+    border-color: var(--border-app-strong) !important;
+    box-shadow: var(--shadow-app-hover) !important;
+}
+
+.card-header,
+.app-page-card__header,
+.table-header,
+.resumen-card .card-header {
+    border-bottom: 1px solid var(--border-app) !important;
+}
+
 .metric-card,
 .resumen-item,
-.config-strip,
-.checkbox-wrapper {
-    background: rgba(23, 32, 51, 0.9) !important;
+.tech-card,
+.product-card,
+.summary-card,
+.card-metric {
+    border: 1px solid var(--border-app) !important;
+    border-radius: var(--radius-app-sm) !important;
+    background: linear-gradient(145deg, rgba(17, 24, 39, 0.92), rgba(23, 32, 51, 0.82)) !important;
 }
 
-.header-futurist {
-    background: rgba(15, 23, 42, 0.92) !important;
-}
-
-.header-top h1,
-.header-title h1,
-h1 {
-    letter-spacing: 0 !important;
-}
-
-.header-top h1,
-.header-title h1,
-.text-neon,
-.neon-glow-text {
-    color: var(--neon-blue) !important;
-    text-shadow: 0 0 18px rgba(56, 189, 248, 0.22) !important;
+/* Controles: tamaño, foco y estados coherentes */
+button,
+input,
+select,
+textarea,
+.btn-nav,
+.btn-futurist,
+.app-button,
+.app-button-fill,
+.btn-primary,
+.btn-table {
+    min-height: 42px;
 }
 
 input[type="text"],
@@ -64,79 +118,158 @@ input[type="password"],
 input[type="number"],
 input[type="date"],
 input[type="time"],
+input[type="search"],
+select,
 textarea {
-    background: rgba(15, 23, 42, 0.82) !important;
-    border-color: var(--border-app) !important;
-    border-radius: var(--radius-app) !important;
+    min-height: 42px !important;
+    background: rgba(15, 23, 42, 0.92) !important;
+    border: 1px solid var(--border-app) !important;
+    border-radius: var(--radius-app-sm) !important;
+    color: var(--text-main) !important;
 }
 
 input:focus,
-textarea:focus {
+select:focus,
+textarea:focus,
+button:focus-visible,
+.btn-nav:focus-visible,
+.btn-futurist:focus-visible {
+    outline: none;
     border-color: var(--neon-blue) !important;
     box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16) !important;
 }
 
 .btn-futurist,
-.btn-nav.report,
-.chat-send-btn {
-    background: linear-gradient(135deg, #0ea5e9, #7c3aed) !important;
-    border-radius: var(--radius-app) !important;
+.app-button-fill,
+.btn-primary,
+.chat-send-btn,
+.primary-btn {
+    border: 1px solid rgba(56, 189, 248, 0.24) !important;
+    border-radius: var(--radius-app-sm) !important;
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.20) !important;
 }
 
-.btn-nav.report {
-    color: #ffffff !important;
-    border-color: transparent !important;
+.btn-futurist:hover,
+.app-button-fill:hover,
+.btn-primary:hover,
+.chat-send-btn:hover,
+.primary-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
 }
 
 .btn-nav,
-.nav-item,
-.btn-futurist.btn-outline,
-.btn-nav.danger,
-.btn-table {
-    border-radius: var(--radius-app) !important;
+.nav-item {
+    border: 1px solid var(--border-app) !important;
+    border-radius: var(--radius-app-sm) !important;
+    background: linear-gradient(145deg, rgba(23, 32, 51, 0.96), rgba(17, 24, 39, 0.96)) !important;
 }
 
-.text-success {
-    color: var(--success-app) !important;
-}
-
-.text-danger,
-.btn-nav.danger,
-.nav-item.danger,
-.btn-table {
-    color: var(--danger-app) !important;
-    border-color: rgba(251, 113, 133, 0.5) !important;
-}
-
-/* Semántica financiera consistente en todos los módulos. */
-.money-positive { color: var(--success-app) !important; font-variant-numeric: tabular-nums; }
-.money-negative { color: var(--danger-app) !important; font-variant-numeric: tabular-nums; }
-.money-neutral { color: var(--text-main) !important; font-variant-numeric: tabular-nums; }
-.expense-label { color: var(--danger-app) !important; }
-
-th {
+.btn-nav:hover,
+.nav-item:hover,
+.nav-item.active {
+    border-color: var(--neon-blue) !important;
     color: var(--neon-blue) !important;
 }
 
-td,
-p,
-small,
-label,
 .status-badge,
-.filter-date label,
-.header-title p,
-.config-strip {
-    color: var(--text-muted-app) !important;
-    word-break: normal !important;
-    overflow-wrap: anywhere !important;
+.app-badge {
+    border: 1px solid var(--border-app) !important;
+    border-radius: 999px !important;
+}
+
+/* Semántica visual financiera y de estado */
+.money-positive,
+.text-success,
+.status.available,
+.status-success {
+    color: var(--success-app) !important;
+}
+
+.money-negative,
+.text-danger,
+.status.error,
+.status-danger {
+    color: var(--danger-app) !important;
+}
+
+.money-neutral,
+.text-warning,
+.status.pending,
+.status-warning {
+    color: var(--warning-app) !important;
+}
+
+th {
+    background: rgba(15, 23, 42, 0.78) !important;
+    color: var(--neon-blue) !important;
+    border-bottom: 1px solid var(--border-app) !important;
+}
+
+tr {
+    border-bottom-color: var(--border-app) !important;
 }
 
 @media (max-width: 520px) {
-    .card-futurist {
-        padding: 1rem !important;
+    .header-futurist,
+    .app-topbar {
+        padding: 0.65rem 0.65rem 0.7rem !important;
     }
 
-    .nav-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    .card-futurist,
+    .app-card,
+    .app-page-card,
+    .resumen-card,
+    .table-container,
+    .panel {
+        border-radius: var(--radius-app-sm) !important;
+    }
+
+    .card-futurist,
+    .resumen-card,
+    .table-container {
+        padding: 0.75rem !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    .metric-card,
+    .resumen-item,
+    .tech-card,
+    .summary-card,
+    .card-metric {
+        border-radius: 8px !important;
+    }
+
+    button,
+    input,
+    select,
+    textarea,
+    .btn-nav,
+    .btn-futurist,
+    .app-button,
+    .app-button-fill {
+        min-height: 40px;
+    }
+}
+
+@media (max-width: 360px) {
+    .main-content,
+    .container,
+    main {
+        padding-left: 0.35rem !important;
+        padding-right: 0.35rem !important;
+    }
+
+    .card-futurist,
+    .resumen-card,
+    .table-container {
+        padding: 0.6rem !important;
+    }
+
+    .card-header {
+        padding-bottom: 0.5rem !important;
+        margin-bottom: 0.6rem !important;
     }
 }

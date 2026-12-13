@@ -7,7 +7,7 @@ const config = {
     name: 'Taller Tech',
     shortName: 'TallerTech',
     serviceName: 'taller-tech',
-    version: process.env.APP_VERSION || backendPackage.version || '1.4.0',
+    version: process.env.APP_VERSION || backendPackage.version || '2.1.0',
     environment: process.env.NODE_ENV || 'development',
     timezone: 'America/Lima',
     locale: 'es-PE',
@@ -35,7 +35,8 @@ const config = {
       calculadora: '/calculadora/index.html',
       fill: '/fill.html',
       table: '/table.html',
-      tienda: '/pages/tienda.html'
+      tienda: '/pages/tienda.html',
+      inventario: '/inventario'
     }
   },
   api: {

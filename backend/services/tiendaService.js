@@ -1,5 +1,6 @@
 const { readTDiary, readTMonth, writeTMonth, deleteTDay } = require('./jsonStorage');
 const { calcularEstadoFinanciero } = require('./tiendaCalculator');
+const { fingerprint, sortedFingerprints } = require('./monthlyConsolidation');
 
 function getMonthKey(year, month) {
   return `${year}-${String(month).padStart(2, '0')}`;
@@ -15,10 +16,8 @@ async function getMonth(year, month) {
 async function recalculateMonth(year, month) {
   const diary = await readTDiary();
   const selectedKey = getMonthKey(year, month);
-
   const monthKeys = Object.keys(diary).sort((a, b) => a.localeCompare(b));
 
-  // Calcular saldos iniciales acumulando meses anteriores (si existen)
   let initialAcumulado = 0;
   let initialSaldoBanco = 0;
 
@@ -26,24 +25,21 @@ async function recalculateMonth(year, month) {
     if (key >= selectedKey) break;
     const prevMonth = diary[key];
     if (!prevMonth || !Array.isArray(prevMonth.days)) continue;
-
-    const res = calcularEstadoFinanciero(prevMonth, {
-      initialAcumuladoTienda: initialAcumulado,
-      initialSaldoBanco: initialSaldoBanco
-    });
-
-    initialAcumulado = res.resumen.saldoTienda;
-    initialSaldoBanco = res.resumen.saldoBanco;
+    const previousBuild = await buildConsolidatedMonth(prevMonth, initialAcumulado, initialSaldoBanco);
+    initialAcumulado = previousBuild.result.resumen.saldoTienda;
+    initialSaldoBanco = previousBuild.result.resumen.saldoBanco;
   }
 
   const selectedMonthData = diary[selectedKey] || { year, month, days: [] };
+  const build = await buildConsolidatedMonth(selectedMonthData, initialAcumulado, initialSaldoBanco);
 
-  const result = calcularEstadoFinanciero(selectedMonthData, {
-    initialAcumuladoTienda: initialAcumulado,
-    initialSaldoBanco: initialSaldoBanco
-  });
+  if (selectedMonthData._consolidacion?.rawFingerprint !== build.consolidated.rawFingerprint
+    || JSON.stringify(selectedMonthData._consolidacion?.dias) !== JSON.stringify(build.result.dias)) {
+    selectedMonthData._consolidacion = build.consolidated;
+    await writeTMonth({ year, month, days: selectedMonthData.days || [], _consolidacion: build.consolidated });
+  }
 
-  return result;
+  return build.result;
 }
 
 // Persistir únicamente los movimientos originales del día.
@@ -102,6 +98,63 @@ async function saveDay(year, month, dayData) {
 async function deleteDay(year, month, day) {
   await deleteTDay(year, month, day);
   return await recalculateMonth(year, month);
+}
+
+async function buildConsolidatedMonth(monthPayload, initialAcumulado, initialSaldoBanco) {
+  const rawDays = Array.isArray(monthPayload.days) ? monthPayload.days : [];
+  const sortedDays = [...rawDays].sort((a, b) => Number(a.day) - Number(b.day));
+  const fingerprintsByDay = sortedFingerprints(sortedDays, (day) => day.day);
+  const rawFingerprint = fingerprint(sortedDays);
+  const previous = monthPayload._consolidacion;
+
+  let result;
+  if (previous?.rawFingerprint === rawFingerprint
+    && Array.isArray(previous.dias)
+    && Number(previous.initialAcumuladoTienda) === Number(initialAcumulado)
+    && Number(previous.initialSaldoBanco) === Number(initialSaldoBanco)) {
+    result = { resumen: previous.resumen, dias: previous.dias };
+  } else {
+    const previousMaxDay = Number(previous?.lastDay || 0);
+    const canAppend = previous?.rawFingerprint && previous?.initialAcumuladoTienda !== undefined
+      && Array.isArray(previous.dias)
+      && sortedDays.every((day) => !previous.fingerprintsByDay?.[Number(day.day)] || previous.fingerprintsByDay[Number(day.day)] === fingerprint(day));
+
+    if (canAppend) {
+      const suffix = sortedDays.filter((day) => Number(day.day) > previousMaxDay);
+      if (suffix.length > 0) {
+        const suffixResult = calcularEstadoFinanciero({ days: suffix }, {
+          initialAcumuladoTienda: previous.finalAcumuladoTienda,
+          initialSaldoBanco: previous.finalSaldoBanco
+        });
+        result = { resumen: suffixResult.resumen, dias: [...previous.dias, ...suffixResult.dias] };
+      } else {
+        result = calcularEstadoFinanciero(monthPayload, {
+          initialAcumuladoTienda: initialAcumulado,
+          initialSaldoBanco: initialSaldoBanco
+        });
+      }
+    } else {
+      result = calcularEstadoFinanciero(monthPayload, {
+        initialAcumuladoTienda: initialAcumulado,
+        initialSaldoBanco: initialSaldoBanco
+      });
+    }
+  }
+
+  const consolidated = {
+    rawFingerprint,
+    fingerprintsByDay,
+    lastDay: sortedDays.length ? Number(sortedDays[sortedDays.length - 1].day) : 0,
+    initialAcumuladoTienda: initialAcumulado,
+    initialSaldoBanco: initialSaldoBanco,
+    finalAcumuladoTienda: result.resumen.saldoTienda,
+    finalSaldoBanco: result.resumen.saldoBanco,
+    resumen: result.resumen,
+    dias: result.dias,
+    updatedAt: new Date().toISOString()
+  };
+
+  return { result, consolidated };
 }
 
 module.exports = {

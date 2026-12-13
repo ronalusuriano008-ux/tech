@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "ajuste-1",
+    "nombre": "Producto ajuste",
+    "precioVenta": 50,
+    "precioCosto": 30,
+    "stockPorTienda": {
+      "tienda1": 5,
+      "tienda2": 5,
+      "tienda3": 5
+    },
+    "activo": true,
+    "categoria": "Otros",
+    "marca": "",
+    "imagen": null,
+    "stockTotal": 15,
+    "detalles": {},
+    "fechaCreacion": "2026-12-13T15:06:36.837Z",
+    "fechaActualizacion": "2026-12-13T15:06:36.837Z",
+    "fechaRegistro": "2026-12-13T15:06:36.837Z"
+  }
+]

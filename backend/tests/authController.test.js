@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { login, checkSession } = require('../controllers/authController');
 
 test('login acepta username y password desde el frontend público', async () => {
-  const req = { body: { username: 'admin', password: '1234' }, session: {} };
+  const req = { body: { username: 'yuli', password: '1234' }, session: {} };
   let statusCode;
   let payload;
 
@@ -21,7 +21,7 @@ test('login acepta username y password desde el frontend público', async () => 
 
   assert.equal(statusCode, undefined);
   assert.equal(payload.role, 'ADMIN');
-  assert.equal(payload.nombre, 'Administrador');
+  assert.equal(payload.nombre, 'yuli');
   assert.equal(req.session.user.role, 'ADMIN');
 });
 

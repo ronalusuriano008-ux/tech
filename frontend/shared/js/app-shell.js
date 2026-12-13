@@ -4,6 +4,7 @@
     { id: 'registro', label: 'Registro', icon: 'fa-clipboard-list', path: window.AppConfig?.registroPath || '/registro/index.html', roles: ['ADMIN', 'TECNICO'] },
     { id: 'fill', label: 'Rellenar', icon: 'fa-pen-to-square', path: '/fill.html', roles: ['ADMIN', 'TECNICO'] },
     { id: 'table', label: 'Tabla', icon: 'fa-table', path: '/table.html', roles: ['ADMIN', 'TECNICO'] },
+    { id: 'inventario', label: 'Inventario', icon: 'fa-boxes-stacked', path: window.AppConfig?.inventarioPath || '/inventario', roles: ['ADMIN', 'TECNICO'] },
     { id: 'admin', label: 'Administración', icon: 'fa-shield-halved', path: window.AppConfig?.adminPath || '/admin/index.html', roles: ['ADMIN'] }
   ];
 
@@ -17,13 +18,14 @@
     if (normalized.includes('/fill')) return 'fill';
     if (normalized.includes('/table')) return 'table';
     if (normalized.includes('/registro')) return 'registro';
+    if (normalized.includes('/inventario')) return 'inventario';
     if (normalized.includes('/admin')) return 'admin';
     return 'dashboard';
   }
 
   async function loadUser() {
     try {
-      const res = await fetch(window.getApiUrl('/auth/check'), { credentials: 'include' });
+      const res = await fetch(window.getApiUrl('/auth/check'), { credentials: 'include', cache: 'no-store' });
       const data = await res.json();
       if (!data.logged) {
         if (!window.location.pathname.includes('/login/')) {
@@ -76,14 +78,7 @@
   function bindLogout() {
     const logoutButton = document.getElementById('appLogoutBtn');
     if (logoutButton) {
-      logoutButton.addEventListener('click', async () => {
-        try {
-          await fetch(`${window.AppConfig?.apiBaseUrl || '/api'}/auth/logout`, { method: 'POST', credentials: 'include' });
-        } catch (error) {
-          console.warn('No se pudo cerrar la sesión de forma completa', error);
-        }
-        window.redirectTo?.(window.AppConfig?.loginPath || '/login/index.html', { replace: true });
-      });
+      logoutButton.addEventListener('click', () => window.logoutApp());
     }
   }
 
@@ -103,8 +98,15 @@
   document.addEventListener('DOMContentLoaded', initShell);
 
   window.logoutApp = async function logoutApp() {
+    if (window.logoutSession) {
+      await window.logoutSession();
+      return;
+    }
+
+    localStorage.removeItem('user');
+    await window.OfflineStore?.deleteMeta?.('session-profile');
     try {
-      await fetch(`${window.AppConfig?.apiBaseUrl || '/api'}/auth/logout`, { method: 'POST', credentials: 'include' });
+      await fetch(`${window.AppConfig?.apiBaseUrl || '/api'}/auth/logout`, { method: 'POST', credentials: 'include', cache: 'no-store' });
     } catch (error) {
       console.warn('No se pudo cerrar la sesión de forma completa', error);
     }

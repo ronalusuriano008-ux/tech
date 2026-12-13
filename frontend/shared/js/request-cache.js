@@ -6,7 +6,7 @@
   function canCache(request, url) {
     if ((request.method || 'GET').toUpperCase() !== 'GET' || url.origin !== location.origin) return false;
     if (!url.pathname.startsWith('/api/') && !url.pathname.startsWith('/data/')) return false;
-    return !/\/(auth|backup|reportes)\b/.test(url.pathname);
+    return !/\/(auth|backup|reportes|inventario)\b/.test(url.pathname);
   }
 
   async function keyFor(url) {

@@ -39,5 +39,14 @@
     "role": "ADMIN",
     "diasDescanso": [],
     "fechaRegistro": "2026-10-02T14:09:24.315Z"
+  },
+  {
+    "id": "f982d90c-0f48-4545-9b21-89ef01a7fed9",
+    "nombre": "BOTPRO",
+    "usuario": "BOTTECH",
+    "password": "475587",
+    "role": "ADMIN",
+    "diasDescanso": [],
+    "fechaRegistro": "2026-11-13T21:17:55.095Z"
   }
 ]

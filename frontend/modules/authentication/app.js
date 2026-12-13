@@ -4,7 +4,7 @@ const getApiUrl = window.getApiUrl || ((path = '') => `/api${path.startsWith('/'
 
 async function redirectIfAuthenticated() {
     try {
-        const res = await fetch(getApiUrl('/auth/check'), { credentials: 'include' });
+        const res = await fetch(getApiUrl('/auth/check'), { credentials: 'include', cache: 'no-store' });
         if (!res.ok) return;
 
         const data = await res.json();

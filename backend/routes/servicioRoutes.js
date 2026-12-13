@@ -5,6 +5,7 @@ const { authMiddleware, adminMiddleware } = require('../middleware/auth');
 const servicioController = require('../controllers/servicioController');
 
 router.use(authMiddleware);
+router.get('/monthly-summary', servicioController.getMonthlySummary);
 router.get('/metrics', adminMiddleware, servicioController.getMetrics);
 router.get('/', servicioController.getServicios);
 router.post('/', servicioController.createServicio);

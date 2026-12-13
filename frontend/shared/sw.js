@@ -1,16 +1,17 @@
-const VERSION = 'v8-tienda-pdf-20261002';
+const VERSION = '2.1.0';
 const STATIC = `taller-tech-${VERSION}-static`;
 const PAGES = `taller-tech-${VERSION}-pages`;
 const RUNTIME = `taller-tech-${VERSION}-runtime`;
 const APP_SHELL = [
-  '/offline.html', '/shared/manifest.json', '/shared/css/app-theme.css', '/shared/css/messages.css', '/shared/css/offline-status.css',
-  '/shared/js/config.js', '/shared/js/pwa-register.js', '/shared/js/messages.js', '/shared/js/data/offline-store.js', '/shared/js/data/data-service.js', '/shared/js/request-cache.js', '/shared/js/offline-status.js',
+  '/offline.html', '/shared/manifest.json', '/shared/css/app-theme.css', '/shared/css/shared-theme.css', '/shared/css/messages.css', '/shared/css/offline-status.css',
+  '/shared/js/version-reset.js?v=2.1.0', '/shared/js/config.js', '/shared/js/pwa-register.js', '/shared/js/messages.js', '/shared/js/data/offline-store.js', '/shared/js/data/data-service.js', '/shared/js/request-cache.js', '/shared/js/offline-status.js',
   '/shared/icons/icon-192.png', '/shared/icons/icon-512.png', '/login/index.html', '/modules/authentication/style.css', '/modules/authentication/app.js',
   '/modules/servicio-tecnico/pages/dashboard.html', '/modules/servicio-tecnico/pages/fill.html', '/modules/servicio-tecnico/pages/table.html',
   '/modules/registro-servicios/index.html', '/modules/registro-servicios/app.js', '/modules/registro-servicios/style.css',
   '/modules/admin-panel/index.html', '/modules/admin-panel/app.js', '/modules/admin-panel/style.css',
   '/modules/servicio-tecnico/calculadora/index.html', '/modules/servicio-tecnico/calculadora/app.js', '/modules/servicio-tecnico/calculadora/style.css',
-  '/modules/tienda/pages/tienda.html', '/modules/tienda/js/tienda.js', '/shared/css/styles.css', '/shared/css/shared-theme.css'
+  '/modules/tienda/pages/tienda.html', '/modules/tienda/js/tienda.js', '/shared/css/styles.css', '/shared/css/shared-theme.css',
+  '/inventario', '/modules/inventario/index.html', '/modules/inventario/app.js', '/modules/inventario/style.css', '/shared/css/inventory-compact.css'
 ];
 
 self.addEventListener('install', (event) => event.waitUntil(caches.open(STATIC).then((cache) => cache.addAll(APP_SHELL))));
@@ -30,10 +31,10 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return; // CDN no es requisito de arranque offline.
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/data/')) return; // DataService usa IndexedDB; no cachear datos autenticados en Cache Storage.
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/data/')) return;
   if (request.mode === 'navigate') { event.respondWith(networkFirst(request, PAGES, '/offline.html')); return; }
   if (/\.(?:js|css|png|svg|woff2?|json)$/i.test(url.pathname)) { event.respondWith(staleWhileRevalidate(request)); return; }
   event.respondWith(networkFirst(request, RUNTIME));
 });
-self.addEventListener('sync', (event) => { if (event.tag === 'taller-tech-sync') event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => clients.forEach((client) => client.postMessage({ type: 'REQUEST_SYNC' })))); });
+self.addEventListener('sync', (event) => { if (event.tag === 'taller-tech-sync-v22') event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => clients.forEach((client) => client.postMessage({ type: 'REQUEST_SYNC' })))); });
